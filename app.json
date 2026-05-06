@@ -1,0 +1,41 @@
+{
+  "name": "handout — Devonshire post-visit handout bot",
+  "description": "Slack bot that drafts post-visit client handouts from audio recordings, signed by Dr. Aaron Smiley at Devonshire Veterinary Clinic.",
+  "repository": "https://github.com/aaronsmiley2010-cyber/devonshire-handout-bot",
+  "keywords": ["slack", "veterinary", "claude", "anthropic", "pdf"],
+  "stack": "heroku-22",
+  "buildpacks": [
+    { "url": "heroku/python" }
+  ],
+  "env": {
+    "SLACK_BOT_TOKEN": {
+      "description": "Bot User OAuth Token from Slack app (starts with xoxb-)",
+      "required": true
+    },
+    "SLACK_SIGNING_SECRET": {
+      "description": "Signing Secret from Slack app Basic Information",
+      "required": true
+    },
+    "DR_SMILEY_SLACK_USER_ID": {
+      "description": "Dr. Smiley's Slack member ID (e.g. U01ABCDEFG) — drafts get DM'd here",
+      "required": true
+    },
+    "ANTHROPIC_API_KEY": {
+      "description": "API key from console.anthropic.com (starts with sk-ant-)",
+      "required": true
+    },
+    "ANTHROPIC_MODEL": {
+      "description": "Claude model to use for drafting handouts",
+      "value": "claude-sonnet-4-5-20250929",
+      "required": false
+    },
+    "LOG_LEVEL": {
+      "description": "Python log level",
+      "value": "INFO",
+      "required": false
+    }
+  },
+  "formation": {
+    "web": { "quantity": 1, "size": "eco" }
+  }
+}

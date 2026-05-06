@@ -1,0 +1,7 @@
+flask==3.0.3
+gunicorn==22.0.0
+slack-sdk==3.31.0
+anthropic==0.39.0
+reportlab==4.2.5
+requests==2.32.3
+python-docx==1.1.2

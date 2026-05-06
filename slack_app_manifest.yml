@@ -1,0 +1,52 @@
+# Slack app manifest for the Devonshire Handout Bot.
+#
+# To create the Slack app:
+#   1. Go to https://api.slack.com/apps → "Create New App" → "From an app manifest"
+#   2. Pick the Devonshire workspace
+#   3. Paste this YAML
+#   4. Replace BOT_BASE_URL below with your Heroku URL once it's deployed
+#      (e.g. https://devonshire-handout-bot.herokuapp.com)
+#
+# After creation you'll need to:
+#   - Install the app to the workspace (Settings → Install App)
+#   - Copy the Bot User OAuth Token into Heroku config (SLACK_BOT_TOKEN)
+#   - Copy the Signing Secret into Heroku config (SLACK_SIGNING_SECRET)
+
+display_information:
+  name: handout
+  description: Drafts post-visit client handouts from Dr. Smiley's audio recordings.
+  background_color: "#C8102E"
+
+features:
+  bot_user:
+    display_name: handout
+    always_online: true
+
+oauth_config:
+  scopes:
+    bot:
+      - app_mentions:read       # receive @mention events
+      - chat:write              # post messages and DMs
+      - files:read              # read uploaded audio/transcript files
+      - files:write             # upload draft PDFs
+      - im:write                # open DM with Dr. Smiley
+      - channels:history        # read messages in public channels (for thread parent files)
+      - groups:history          # read messages in private channels
+      - im:history              # read DM messages
+      - mpim:history            # read group DM messages
+      - reactions:write         # add/remove progress emoji reactions
+      - users:read              # resolve user info
+
+settings:
+  event_subscriptions:
+    request_url: BOT_BASE_URL/slack/events
+    bot_events:
+      - app_mention
+
+  interactivity:
+    is_enabled: true
+    request_url: BOT_BASE_URL/slack/interactions
+
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
